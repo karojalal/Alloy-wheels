@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Alloy wheel refurbishment in [Town] | [Business name]</title>
+<meta name="description" content="Alloy wheel refurbishment in [Town]: powder coating, diamond cutting and colour changes. Send photos for a quote.">
+<!-- DRAFT: remove the next line when the site goes live, or Google will ignore it. -->
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#c3141b">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- One drawing of a wheel, reused below. Its colour comes from the CSS variables --face and --cut. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".6"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".4"/>
+    </linearGradient>
+    <linearGradient id="lip" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".85"/><stop offset=".5" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity=".35"/>
+    </linearGradient>
+    <g id="spoke">
+      <path class="face" d="M176 168 C172 130 158 92 141 52 L167 45 C178 84 189 124 192 164Z"/>
+      <path class="cut" d="M176 168 C172 130 158 92 141 52 L146 50.500 C163 91 177 130 181 167Z"/>
+      <path class="face" d="M224 168 C228 130 242 92 259 52 L233 45 C222 84 211 124 208 164Z"/>
+      <path d="M224 168 C228 130 242 92 259 52 L254 50.500 C237 91 223 130 219 167Z" fill="#000" opacity=".28"/>
+    </g>
+    <symbol id="wheel" viewBox="0 0 400 400">
+      <circle cx="200" cy="200" r="198" fill="#17171a"/>
+      <circle cx="200" cy="200" r="187" fill="none" stroke="#2b2b30" stroke-width="3"/>
+      <circle cx="200" cy="200" r="173" fill="none" stroke="#26262a" stroke-width="8"/>
+      <circle cx="200" cy="200" r="162" fill="#0c0c0e"/>
+      <circle cx="200" cy="200" r="112" fill="#55565c"/><circle cx="200" cy="200" r="108" fill="#77787f"/>
+      <g fill="none" stroke="#5d5e65" stroke-width="5" stroke-dasharray="3 15"><circle cx="200" cy="200" r="96"/><circle cx="200" cy="200" r="80"/></g>
+      <path d="M66 148 A144 144 0 0 0 82 282 L122 258 A98 98 0 0 1 111 164Z" fill="#26272b"/>
+      <use href="#spoke"/><use href="#spoke" transform="rotate(72 200 200)"/><use href="#spoke" transform="rotate(144 200 200)"/><use href="#spoke" transform="rotate(216 200 200)"/><use href="#spoke" transform="rotate(288 200 200)"/>
+      <circle class="ring" cx="200" cy="200" r="154" fill="none" stroke-width="15"/>
+      <circle cx="200" cy="200" r="154" fill="none" stroke="url(#lip)" stroke-width="15"/>
+      <circle cx="200" cy="200" r="146" fill="none" stroke="#000" stroke-opacity=".35" stroke-width="2"/>
+      <circle class="face" cx="200" cy="200" r="45"/><circle cx="200" cy="200" r="45" fill="url(#sheen)"/>
+      <g fill="#0d0d0f"><circle cx="200" cy="171" r="6"/><circle cx="227.600" cy="191" r="6"/><circle cx="217" cy="223.500" r="6"/><circle cx="183" cy="223.500" r="6"/><circle cx="172.400" cy="191" r="6"/></g>
+      <circle cx="200" cy="200" r="16" fill="#1b1b1e"/><circle cx="200" cy="200" r="12" fill="#333338"/>
+      <circle cx="200" cy="200" r="150" fill="url(#sheen)" opacity=".35"/>
+    </symbol>
+    <symbol id="damage" viewBox="0 0 400 400">
+      <circle cx="200" cy="200" r="161" fill="#5a4a38" opacity=".3"/>
+      <g fill="none" stroke-linecap="round">
+        <path d="M44 176 A158 158 0 0 0 66 284" stroke="#3a3632" stroke-width="9" stroke-dasharray="14 3 5 4 22 5"/>
+        <path d="M47 180 A155 155 0 0 0 70 280" stroke="#ece9e4" stroke-width="3" stroke-dasharray="9 5 3 7 16 4"/>
+        <path d="M112 68 A158 158 0 0 1 178 43" stroke="#3a3632" stroke-width="8" stroke-dasharray="8 4 18 3"/>
+        <path d="M115 70 A155 155 0 0 1 176 47" stroke="#ece9e4" stroke-width="2.500" stroke-dasharray="6 6 12 4"/>
+        <path d="M120 332 A154 154 0 0 0 190 353" stroke="#3a3632" stroke-width="8" stroke-dasharray="20 5 7 4"/>
+      </g>
+      <g fill="#efeadf" stroke="#8b7a5f" stroke-width="2">
+        <path d="M150 84q8-7 14 1q7 9-1 14q-10 4-14-4q-4-6 1-11z"/><path d="M84 190q9-5 13 2q3 8-5 10q-10 1-11-5q0-5 3-7z"/><path d="M118 262q7-6 13 0q5 8-4 13q-9 2-11-5z"/><path d="M166 186q5-4 9 1q2 6-4 8q-7-1-5-9z"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<header>
+  <a class="brand" href="#top"><mark>[Business name]</mark></a>
+  <nav aria-label="Main"><a href="#services">Services</a><a href="#process">How it works</a><a href="#trade">Trade</a><a href="#questions">Questions</a></nav>
+  <a class="btn light" href="#quote">Get a quote</a>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="hero-text">
+    <h1>Kerbed, corroded or just tired? We refurbish alloy wheels.</h1>
+    <p>Stripped back, repaired and refinished at our workshop in <mark>[Town]</mark>. Send a few photos and we'll tell you what it needs and what it costs.</p>
+    <p class="actions"><a class="btn light" href="#quote">Get a quote</a><a class="btn line" href="#services">See services</a></p>
+  </div>
+  <figure class="compare" id="compare">
+    <div class="wheelbox">
+      <svg class="w good" role="img" aria-label="Illustration of a refurbished alloy wheel"><use href="#wheel"/></svg>
+      <svg class="w worn" aria-hidden="true"><use href="#wheel"/><use href="#damage"/></svg>
+      <i class="handle" aria-hidden="true"></i>
+      <input id="wipe" type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after">
+    </div>
+    <figcaption><span>Before</span><small>Illustration. Drag to compare.</small><span>After</span></figcaption>
+  </figure>
+</section>
+
+<section id="services">
+  <h2>What we do</h2>
+  <div class="services">
+    <article><h3>Powder coated refurbishment</h3><p>The full job for painted wheels. The old finish comes off, damage is repaired, and the whole wheel is recoated and lacquered.</p><p class="price">From <mark>[£ price]</mark> per wheel</p></article>
+    <article><h3>Diamond cut refurbishment</h3><p>For wheels with a bright machined face. The face is re-cut on a lathe, then lacquered to seal the bare metal.</p><p class="price">From <mark>[£ price]</mark> per wheel</p></article>
+    <article><h3>Colour change</h3><p>Same wheels, different car. Have a full set refinished in a new colour while the old coating is off.</p><p class="price">From <mark>[£ price]</mark> per set of four</p></article>
+  </div>
+</section>
+
+<section class="finish" id="finishes">
+  <div class="stage"><svg class="w" id="tryout" role="img" aria-label="Wheel shown in the chosen finish"><use href="#wheel"/></svg></div>
+  <div>
+    <h2>Try a finish</h2>
+    <p>Pick one to see it on the wheel. Screen colours are a guide only, so ask to see a sample before you choose.</p>
+    <fieldset class="swatches"><legend class="vh">Finish</legend></fieldset>
+    <a class="btn" href="#quote" id="use-finish"><span>Quote me for <span id="finish-name">bright silver</span></span></a>
+  </div>
+</section>
+
+<section id="process">
+  <h2>How a refurbishment works</h2>
+  <ol class="steps">
+    <li><h3>Inspect</h3><p>We check for cracks and buckles before any work is agreed.</p></li>
+    <li><h3>Strip</h3><p>Tyres come off, then the old paint and lacquer.</p></li>
+    <li><h3>Repair</h3><p>Corrosion is blasted away and kerb damage is smoothed out.</p></li>
+    <li><h3>Refinish</h3><p>The wheel is powder coated, or cut on the lathe if it's diamond cut.</p></li>
+    <li><h3>Cure and refit</h3><p>The finish is cured, then tyres are refitted and balanced.</p></li>
+  </ol>
+  <div class="honest">
+    <h3>When we'll say no</h3>
+    <p>A cosmetic finish can hide a dangerous wheel, so we won't simply coat over a crack or a serious buckle. Diamond cutting also removes a little metal each time. If yours has been cut too often, we'll suggest a painted finish instead.</p>
+  </div>
+</section>
+
+<section class="trade" id="trade">
+  <div><h2>Garages, dealers and bodyshops</h2><p>Have regular wheels to turn round? Ask about trade rates and a fixed collection day for your site.</p></div>
+  <a class="btn" href="#quote" id="trade-link">Ask about trade work</a>
+</section>
+
+<section id="quote">
+  <div class="quote-intro">
+    <h2>Get a quote</h2>
+    <p>Answer what you can. It writes the message for you, then you add your photos and send it.</p>
+    <h3>Photos that help</h3>
+    <ul><li>One of each whole wheel, straight on</li><li>A close-up of the worst damage</li><li>The tyre size on the sidewall, such as 225/40 R18</li></ul>
+    <h3>Prefer to talk?</h3>
+    <p><mark>[Phone number]</mark><br><mark>[Email address]</mark></p>
+  </div>
+  <form id="quote-form">
+    <label class="half">Your name<input id="q-name" name="name" autocomplete="name" required></label>
+    <label class="half">Postcode<input id="q-postcode" name="postcode" autocomplete="postal-code"></label>
+    <label class="half">Car make and model<input id="q-car" name="car"></label>
+    <label class="half">Wheel size<select id="q-size" name="size"><option>Not sure</option><option>16 inch or smaller</option><option>17 inch</option><option>18 inch</option><option>19 inch</option><option>20 inch</option><option>21 inch or larger</option></select></label>
+    <label class="half">How many wheels?<select id="q-count" name="count"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>More than 4</option></select></label>
+    <label class="half">What do you need?<select id="q-job" name="job"><option>Not sure, please advise</option><option>Powder coated refurbishment</option><option>Diamond cut refurbishment</option><option>Colour change</option><option>Trade account</option></select></label>
+    <label>Describe the damage or colour you want<textarea id="q-notes" name="notes" rows="3"></textarea></label>
+    <button class="btn" type="submit">Write my message</button>
+    <div id="result" hidden tabindex="-1">
+      <h3>Your message is ready</h3>
+      <pre id="message"></pre>
+      <p class="actions"><a class="btn" id="send-wa" hidden>Open in WhatsApp</a><a class="btn" id="send-mail" hidden>Open in email</a><button class="btn line" type="button" id="copy">Copy message</button></p>
+      <p id="not-live"><mark>Draft site: sending switches on once a phone number or email is added.</mark></p>
+    </div>
+  </form>
+</section>
+
+<section id="questions">
+  <h2>Common questions</h2>
+  <div class="faq">
+    <details open><summary>How long does it take?</summary><p>Usually <mark>[number of days]</mark> for powder coated wheels. Diamond cut takes longer because there are more stages. We'll confirm a date with your quote.</p></details>
+    <details><summary>How do I know if my wheels are diamond cut?</summary><p>Look for a bright, bare-metal face with very fine lines, like the surface of a CD, often next to a painted colour. If you're not sure, a close-up photo will tell us.</p></details>
+    <details><summary>Do I need to take the tyres off?</summary><p>No. Tyres are removed before the work and refitted and balanced afterwards.</p></details>
+    <details><summary>What can I drive while you have my wheels?</summary><p><mark>[Decide: loan wheels, collection, or customer waits]</mark></p></details>
+    <details><summary>Is the work guaranteed?</summary><p><mark>[Decide the guarantee length and what it covers]</mark></p></details>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div><strong><mark>[Business name]</mark></strong><p><mark>[Workshop address]</mark><br><mark>[Opening hours]</mark></p></div>
+  <div><p><mark>[Phone number]</mark><br><mark>[Email address]</mark></p></div>
+  <div><p><mark>[Legal name, and company number and registered office if it's a limited company]</mark></p></div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>
