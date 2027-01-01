@@ -8,6 +8,10 @@ Website for an alloy wheel refurbishment business. Plain HTML, CSS and JavaScrip
 
 ## Before it goes live
 
-- Replace every `<mark>[...]</mark>` in the HTML files, plus the `[Town]` in the page titles and descriptions.
+- Replace every `<mark>[...]</mark>` in the HTML files. Once the workshop address is settled, narrow "Huddersfield and Batley" to the right town.
 - Add the WhatsApp number or email at the top of `configurator.js`, which switches on sending.
 - Remove the `noindex` line in each HTML file so that Google can list the site.
+
+## Changing the business name
+
+The name is only ever written as `WheelHaus`. To change it everywhere: `sed -i 's/WheelHaus/New Name/g' *.html *.css README.md`
