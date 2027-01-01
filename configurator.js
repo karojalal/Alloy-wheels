@@ -1,15 +1,15 @@
 import * as T from './vendor/three/three.module.min.js';
 
-// Fill these in to switch on sending (script.js has the same two settings).
-const WHATSAPP = ''; // international format, digits only: 447700900000
-const EMAIL = '';
+// Where quote requests go.
+const WHATSAPP = '447935967032'; // international format, digits only: 447700900000
+const EMAIL = 'karo.jalal@hotmail.com';
 
 const $ = id => document.getElementById(id);
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- choices ---------- */
 const STYLES = [['Five spoke', 'Five pairs of spokes'], ['Multi spoke', 'Lots of slim spokes'], ['Mesh', 'Criss-cross spokes']];
-const DAMAGE = [['Kerb damage', 'Scuffs and scrapes round the edge'], ['Corrosion', 'White or bubbling patches'], ['Faded or dull', 'Lacquer peeling or gone flat'], ['Cracked or buckled', 'Losing air, or a wobble']];
+const DAMAGE = [['Kerb damage', 'Scuffs and scrapes round the edge'], ['Corrosion', 'White or bubbling patches'], ['Faded or dull', 'Lacquer peeling or gone flat'], ['Bent or buckled', 'A wobble or vibration'], ['Cracked', 'A visible crack, or losing air']];
 // name, body colour, face colour, metalness, roughness, background tone
 const FINISHES = [
   ['Bright silver', '#c3c7cc', '#c3c7cc', .9, .3, '#d81f28'],
@@ -164,9 +164,9 @@ function pose() {
   // x and y move the wheel across the screen, as a share of its size
   Object.assign(goal, wide
     ? [{ ry: -.62, dist: 7.6, x: -.12, y: .02 }, { ry: -.3, dist: 6.3, x: -.13, y: .03 }, { ry: -.5, dist: 9, x: 0, y: -.085 }, { ry: .5, dist: 7.6, x: -.25, y: .04 }][s]
-    : [{ ry: -.5, dist: 0, x: 0, y: -.07 }, { ry: -.25, dist: 0, x: 0, y: -.1 }, { ry: -.5, dist: 0, x: 0, y: -.03 }, { ry: .45, dist: 0, x: 0, y: -.235 }][s]);
+    : [{ ry: -.5, dist: 0, x: 0, y: -.07 }, { ry: -.25, dist: 0, x: 0, y: -.16 }, { ry: -.5, dist: 0, x: 0, y: -.03 }, { ry: .45, dist: 0, x: 0, y: -.235 }][s]);
   if (!wide) { // fit by width on a phone, or by the space above the form on the last step
-    const px = s === 3 ? innerHeight * .25 : Math.min(innerWidth * .86, innerHeight * .42);
+    const px = s === 3 ? innerHeight * .25 : s === 1 ? Math.min(innerWidth * .8, innerHeight * .31) : Math.min(innerWidth * .86, innerHeight * .42);
     goal.dist = 2.8 * innerHeight / px / (2 * Math.tan(14 * Math.PI / 180));
   }
   const on = i => +(s < 2 && S.damage.has(i) && s > 0 || s >= 2 && S.damage.has(i));
@@ -232,7 +232,7 @@ const damageText = () => [...S.damage].sort().map(i => DAMAGE[i][0]).join(', ') 
 function draw() {
   press('styles', i => i === S.style); press('damage', i => S.damage.has(i)); press('track', i => i === S.finish);
   $('track').style.setProperty('--i', S.finish);
-  $('warn').hidden = !S.damage.has(3);
+  $('warn').hidden = !(S.damage.has(3) || S.damage.has(4));
   tabs.forEach((b, i) => i === S.step ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'));
   $('pill').style.translate = S.step * 100 + '% 0';
   document.body.dataset.step = S.step;
@@ -261,11 +261,10 @@ $('next').addEventListener('click', () => go(S.step + 1));
 $('form').addEventListener('submit', e => {
   e.preventDefault();
   const d = Object.fromEntries(new FormData(e.target));
-  const text = [`Hi, I'd like a quote please.`, `Name: ${d.name}`, d.postcode && `Postcode: ${d.postcode}`, `Wheels: ${d.count}, size: ${d.size.toLowerCase()}`, `Style: ${STYLES[S.style][0]}`, `Damage: ${damageText()}`, `New finish: ${FINISHES[S.finish][0]}`, `Photos attached.`].filter(Boolean).join('\n');
+  const text = [`Hi, I'd like a quote please.`, `Name: ${d.name}`, d.postcode && `Postcode: ${d.postcode}`, `Wheels: ${d.count}, size: ${d.size.toLowerCase()}`, `Style: ${STYLES[S.style][0]}`, `Damage: ${damageText()}`, `New finish: ${FINISHES[S.finish][0]}`, `I'll send photos of each wheel.`].filter(Boolean).join('\n');
   $('message').textContent = text;
   if (WHATSAPP) { $('send-wa').href = `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(text)}`; $('send-wa').hidden = false; }
   if (EMAIL) { $('send-mail').href = `mailto:${EMAIL}?subject=${encodeURIComponent('Wheel quote request')}&body=${encodeURIComponent(text)}`; $('send-mail').hidden = false; }
-  $('not-live').hidden = Boolean(WHATSAPP || EMAIL);
   $('copy').textContent = 'Copy message';
   $('result').hidden = false; $('result').focus();
 });

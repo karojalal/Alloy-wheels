@@ -1,4 +1,4 @@
-/* WheelHaus red and yellow for services.html, layered over styles.css */
+/* AlloyLab red and yellow for services.html, layered over styles.css */
 :root{--red:#c8141d;--deep:#86070e;--yellow:#ffd21a}
 mark{background:#a5e9ff}
 .brand{display:flex;align-items:center;gap:10px;font-size:1.25rem}
@@ -7,7 +7,7 @@ mark{background:#a5e9ff}
 .top,#services{background:var(--red);color:#fff}
 .top{padding-bottom:0}.top h1{margin-bottom:.3em}.top p{font-size:1.15rem;margin:0}
 #services{padding-top:clamp(28px,4vw,48px)}
-article{border-top:0;background:var(--yellow);color:var(--ink);padding:26px}.services{gap:12px;margin-top:24px}
+article{border-top:0;background:var(--yellow);color:var(--ink);padding:26px}.services{gap:12px;margin-top:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .honest{border-radius:0}
 .trade{background:var(--yellow);color:var(--ink)}.trade .btn{background:var(--red);border-color:var(--red);color:#fff}.trade .btn:hover{background:var(--deep)}.trade :focus-visible{outline-color:var(--ink)}
 #questions{background:#fff}
